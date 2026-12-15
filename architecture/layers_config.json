@@ -1,0 +1,58 @@
+{
+  "architecture_version": "8-layer-v1",
+  "agent_version": "1.1.0",
+  "min_required_base_version": "3.1.11",
+  "system_prompt_version": "1.0.0",
+  "golden_rule": "There can be Base without satlib-agent, but there can NEVER be satlib-agent without Base.",
+  "layers": [
+    {
+      "id": 1,
+      "key": "origin_model",
+      "name": "Origin Model",
+      "description": "Local satlib-agent.gguf base weights + optional LoRA adapter verified via SHA-256 and Ed25519."
+    },
+    {
+      "id": 2,
+      "key": "system_prompt",
+      "name": "System Prompt",
+      "version": "1.0.0",
+      "description": "Versioned, decoupled system prompt contract separated from model weights and skills."
+    },
+    {
+      "id": 3,
+      "key": "source_skills",
+      "name": "Source Skills / Instructions",
+      "description": "Live thinking-kernel skills filtered by RBAC allowed_classes."
+    },
+    {
+      "id": 4,
+      "key": "rag",
+      "name": "RAG (Private & Shared Knowledge)",
+      "description": "Explicitly selected My Memory & Shared Knowledge with Pre-Retrieval ACL (chk_memories_scope_acl) and anti-poisoning hygiene (AICR-SEC-04)."
+    },
+    {
+      "id": 5,
+      "key": "rbac",
+      "name": "RBAC Gate",
+      "description": "Gate 1 before RAG, Source Skills, Semantic Cache, and Model Routing (allowed_classes, owner_username, scope ACL)."
+    },
+    {
+      "id": 6,
+      "key": "guardrails",
+      "name": "Guardrails (Input & Output)",
+      "description": "Input prompt-injection fencing (<untrusted_input>) & SSRF URL blocking (AICR-SEC-05); Output inline PII/secret scrubbing (AICR-SEC-06) & ZERO_LEAKS."
+    },
+    {
+      "id": 7,
+      "key": "semantic_cache_and_routing",
+      "name": "Semantic Caching & Model Routing",
+      "description": "RBAC-partitioned trigram cosine similarity cache (>= 0.92, TTL, cleared on Sign Out) + deterministic local_satlib_agent vs instant_fallback router."
+    },
+    {
+      "id": 8,
+      "key": "observability",
+      "name": "Observability (Private & General)",
+      "description": "Private local JSONL traces (%LOCALAPPDATA%\\satlibskill\\telemetry\\private_traces.jsonl, 5 MB rotation) + General anonymized server-side aggregates (POST /api/telemetry/general)."
+    }
+  ]
+}
